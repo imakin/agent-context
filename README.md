@@ -4,14 +4,18 @@ Folder ini adalah mini-framework untuk menyimpan konteks kerja agentic AI di dal
 proyek agar dapat dikendalikan, dilacak dengan Git, dan dilanjutkan oleh manusia atau
 agent lain tanpa bergantung pada merek AI maupun tool tertentu. Ditulis 21 Agustus 2026 di https://github.com/imakin/agent-context
 
+Folder ini bernama `AGENT`. Di dalam dokumen ini, nama file seperti `STATE.md`
+berarti file di folder yang sama. Path `AGENT/...` hanya digunakan bila direktori
+kerja adalah root workspace yang berisi folder `AGENT/`.
+
+
+## Instruksi untuk agent
+
 > Kamu adalah AI agent yang bekerja di project ini. **Baca file ini sampai habis sebelum
 > menyentuh kode apa pun.** Dokumen di folder ini adalah catatan konteks bersama
 > antar-agent. Jangan mengandalkan memori internal tool sebagai konteks bersama;
 > verifikasi catatan dengan kode, Git, konfigurasi, dan hasil test yang tersedia.
 
-Folder ini bernama `AGENT`. Di dalam dokumen ini, nama file seperti `STATE.md`
-berarti file di folder yang sama. Path `AGENT/...` hanya digunakan bila direktori
-kerja adalah root workspace yang berisi folder `AGENT/`.
 
 ## Instruksi untuk manusia
 
