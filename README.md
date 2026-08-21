@@ -1,25 +1,25 @@
-# AGENT - Titik Masuk Konteks
+# AGENT - Context Entry Point
 
-Folder ini adalah mini-framework untuk menyimpan konteks kerja agentic AI di dalam
-proyek agar dapat dikendalikan, dilacak dengan Git, dan dilanjutkan oleh manusia atau
-agent lain tanpa bergantung pada merek AI maupun tool tertentu. Ditulis 21 Agustus 2026 di https://github.com/imakin/agent-context
+This folder is a mini-framework for persisting the working context of agentic AI within
+a project so that it can be controlled, tracked with Git, and resumed by humans or other
+agents without being vendor-locked to any specific AI brand or tool. Written on August 21, 2026 at https://github.com/imakin/agent-context
 
-Folder ini bernama `AGENT`. Di dalam dokumen ini, nama file seperti `STATE.md`
-berarti file di folder yang sama. Path `AGENT/...` hanya digunakan bila direktori
-kerja adalah root workspace yang berisi folder `AGENT/`.
-
-
-## Instruksi untuk agent
-
-> Kamu adalah AI agent yang bekerja di project ini. **Baca file ini sampai habis sebelum
-> menyentuh kode apa pun.** Dokumen di folder ini adalah catatan konteks bersama
-> antar-agent. Jangan mengandalkan memori internal tool sebagai konteks bersama;
-> verifikasi catatan dengan kode, Git, konfigurasi, dan hasil test yang tersedia.
+This folder is named `AGENT`. Throughout this document, filenames such as `STATE.md`
+refer to files in this same directory. The `AGENT/...` path prefix is only used when the
+working directory is the workspace root containing the `AGENT/` folder.
 
 
-## Instruksi untuk manusia
+## Instructions for Agents
 
-Salin seluruh folder `AGENT/` ke root workspace. Contoh rekomendasi:
+> You are an AI agent working on this project. **Read this entire file before touching
+> any code.** The documents in this folder serve as shared context across agents. Do not
+> rely on internal tool memory as shared context; verify these notes against the code,
+> Git history/status, configuration, and available test results.
+
+
+## Instructions for Humans
+
+Copy the entire `AGENT/` folder to your workspace root. Recommended layout example:
 
 ```
 workspace/
@@ -27,78 +27,78 @@ workspace/
 └── project-repo/
 ```
 
-Kemudian baca `PROMPTS.md` dan arahkan agent untuk membaca file ini.
+Then read `PROMPTS.md` and direct the agent to read this file.
 
 
-## Bootstrap dan bentuk workspace
+## Bootstrap and Workspace Layout
 
-Framework ini dapat dipakai pada satu repo, monorepo, atau beberapa repo. Bila
-`AGENT/` berada di dalam repo kode, folder ini dilacak oleh repo tersebut. Bila
-`AGENT/` menjadi repo konteks privat terpisah, tempatkan sebagai sibling dari repo
-kode di dalam workspace. Pilih modelnya saat mulai, lalu tulis lokasi repository yang
-relevan di `STATE.md`.
+This framework can be used with a single repo, a monorepo, or multiple repos. If
+`AGENT/` resides inside a code repository, it is tracked by that repository. If
+`AGENT/` is a separate private context repository, place it as a sibling to the code
+repository within the workspace. Choose your layout when starting, then document the
+relevant repository locations in `STATE.md`.
 
-Jika `AGENT/` dimaksudkan sebagai repo terpisah, **manusia** harus
-menginisialisasi repository dan mengatur remote-nya saat bootstrap. Agent tidak boleh
-menjalankan `git init` atau mengubah konfigurasi remote; bila repository belum ada,
-agent harus meminta pengguna melakukannya. Jangan menganggap folder ini sudah menjadi
-repo hanya karena ia ada; agent dapat memverifikasi statusnya dengan
+If `AGENT/` is intended as a standalone repository, the **human** must initialize the
+repository and configure its remotes during bootstrap. Agents must not run `git init`
+or modify remote configurations; if the repository does not exist yet, the agent must
+ask the user to set it up. Do not assume this folder is already a repository just
+because it exists; agents can verify its status with
 `git -C AGENT rev-parse --is-inside-work-tree`.
 
-## Urutan baca
+## Reading Order
 
-1. **`STATE.md`** - kita sedang di mana, apa pekerjaan yang akan dilakukan, dsb. **Wajib, selalu.**
-2. **baca sesuai kebutuhan saja**, jangan diborong:
-  - `adr/` - ADR: keputusan teknis + alasannya. Baca sebelum mengubah
-     sesuatu yang fundamental (cek dulu apakah sudah pernah diputuskan).
-   - `journal/` - log sesi sebelumnya. Baca 1-2 entri terakhir kalau `STATE.md`
-     terasa kurang konteks.
-   - `PROMPTS.md` - **untuk user, bukan untukmu.** Tidak perlu dibaca agent.
+1. **`STATE.md`** - where we currently are, what work needs to be done, etc. **Mandatory, always.**
+2. **Read on demand only**, do not read everything at once:
+   - `adr/` - ADRs: technical decisions + their rationale. Read before changing
+     anything fundamental (check first if a decision was already made).
+   - `journal/` - previous session logs. Read the last 1-2 entries if `STATE.md`
+     lacks sufficient context.
+   - `PROMPTS.md` - **for users, not for you.** Agents do not need to read this.
 
-## Perubahan lintas-repo
+## Cross-Repo Changes
 
-Kalau satu pekerjaan menyentuh lebih dari satu repo:
+If a task touches more than one repository:
 
-1. Sebutkan di `STATE.md` **sebelum** mulai, repo mana saja yang akan berubah.
-2. Ikuti kebijakan commit masing-masing repository; buat commit terpisah bila itu
-   memang praktik proyek.
-3. Catat hash commit yang relevan, perubahan yang belum dicommit, dan ketergantungan
-   antar-repo di journal atau `STATE.md`.
-4. Kalau pekerjaan lintas-repo berhenti sebelum semuanya selesai, tulis dengan jelas
-   bagian yang setengah jadi, dampaknya, dan langkah pemulihannya di `STATE.md`.
+1. Specify in `STATE.md` **before** starting which repositories will be modified.
+2. Follow each repository's commit policies; create separate commits if that is the
+   project's convention.
+3. Record relevant commit hashes, uncommitted changes, and cross-repo dependencies in
+   the journal or in `STATE.md`.
+4. If cross-repo work stops before completion, clearly document the partially completed
+   parts, the impact, and the recovery steps in `STATE.md`.
 
-## Protokol checkpoint - WAJIB
+## Checkpoint Protocol - MANDATORY
 
-**Jangan tunda pencatatan sampai akhir sesi.** Sesi dapat berakhir mendadak karena
-batas tool, kuota, koneksi, atau interupsi pengguna, bukan karena pekerjaan selesai.
-Kalau kamu menunggu akhir, catatan itu tidak akan pernah tertulis.
+**Do not postpone recording context until the end of the session.** Sessions can end
+abruptly due to tool limits, quota exhaustion, network issues, or user interruptions—not
+because the work is finished. If you wait until the end, those notes will never be written.
 
-**Update `STATE.md` setiap kali sampai di checkpoint**, yaitu setiap kali salah satu
-dari ini terjadi:
+**Update `STATE.md` whenever you reach a checkpoint**, which is when any of the following
+occurs:
 
-- satu langkah bermakna selesai (bukan tiap edit file),
-- kamu menemukan sesuatu yang mengubah rencana,
-- kamu menemui jalan buntu,
-- kamu akan mulai langkah panjang berikutnya.
+- a meaningful step is completed (not after every single file edit),
+- you discover something that changes the plan,
+- you hit a dead end,
+- you are about to begin the next long step.
 
-Anggap sesimu bisa mati di detik berikutnya. Pertanyaannya selalu: *kalau berhenti
-sekarang, apakah agent berikutnya bisa melanjutkan?* Kalau belum, tulis dulu.
+Assume your session could terminate in the next second. The question is always: *if I stop
+right now, can the next agent pick up where I left off?* If not, write it down first.
 
-## Protokol akhir sesi - WAJIB
+## End-of-Session Protocol - MANDATORY
 
-1. **Update `STATE.md`** - status tiap repo, apa yang selesai, apa yang setengah jadi,
-   langkah berikutnya.
-2. **Tambah entri di `journal/`** - file baru dengan nama unik, misalnya
-   `YYYY-MM-DD-HHMM-topik.md`. Append-only.
-3. **Tulis ADR di `adr/`** kalau ada keputusan yang mahal untuk dibalik.
-4. Commit perubahan konteks pada repository yang melacak `AGENT/`, apabila kebijakan
-   proyek dan otorisasi agent mengizinkannya.
+1. **Update `STATE.md`** - status of each repo, what is completed, what is partially done,
+   and next steps.
+2. **Add an entry in `journal/`** - a new file with a unique name, e.g.,
+   `YYYY-MM-DD-HHMM-topic.md`. Append-only.
+3. **Write an ADR in `adr/`** if there is a decision that is costly to reverse.
+4. Commit context changes to the repository tracking `AGENT/`, if project policy and agent
+   permissions allow.
 
-Prompt siap-tempel untuk memicu protokol ini ada di `PROMPTS.md` (untuk manusia).
+Ready-to-paste prompts to trigger this protocol can be found in `PROMPTS.md` (for humans).
 
-## Kejujuran status dan data sensitif
+## Status Honesty and Sensitive Data
 
-Tulis apa adanya. Kalau test gagal, tulis gagal. Kalau sesuatu dilewati, tulis dilewati
-beserta alasannya. Jangan menaruh token, kata sandi, private key, data pribadi, atau
-rahasia lain di folder ini. Agent berikutnya akan mempercayai `STATE.md` secara
-harfiah - jangan berikan laporan yang terlalu optimistis.
+Report things as they are. If a test fails, state that it failed. If something was skipped,
+record that it was skipped along with the reason. Do not store tokens, passwords, private keys,
+personal data, or other secrets in this folder. The next agent will take `STATE.md` literally—do
+not provide overly optimistic reports.

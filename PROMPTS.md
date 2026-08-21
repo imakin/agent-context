@@ -1,68 +1,68 @@
-# Prompt Siap-Tempel
+# Ready-to-Paste Prompts
 
-> File ini untuk **manusia**, bukan untuk agent. Isinya kalimat yang tinggal disalin
-> agar agent membaca dan memelihara folder `AGENT/` dengan benar.
+> This file is for **humans**, not for agents. It contains copy-pasteable prompts to ensure
+> agents read and properly maintain the `AGENT/` folder.
 
-## Kenapa masih perlu prompt?
+## Why are prompts still needed?
 
-README adalah titik masuk framework. Prompt tetap diperlukan karena agent tidak selalu
-membaca dokumen proyek secara otomatis, konteks dapat terlupakan dalam sesi panjang,
-dan pencatatan mudah terlewat tanpa permintaan eksplisit.
+The README serves as the framework entry point. Prompts are still necessary because agents do
+not always read project documentation automatically, context can be lost during long sessions,
+and record-keeping is easily overlooked without explicit instructions.
 
-Prompt di bawah menutup ketiga celah itu. Hanya no. 1 dan no. 2 yang dipakai
-sehari-hari; sisanya situasional.
+The prompts below address these three gaps. Only #1 and #2 are used on a daily basis;
+the rest are situational.
 
 ---
 
-## 1. Mulai sesi
+## 1. Starting a Session
 
-Satu-satunya prompt pembuka, dipakai untuk semua kondisi - sesi baru maupun
-melanjutkan agent lain. Agent menentukan sendiri yang mana dari `STATE.md`.
-
-```
-Baca AGENT/README.md, AGENT/STATE.md, dan 1-2 entri terbaru di AGENT/journal/
-sebelum melakukan apa pun, lalu ikuti aturan di dalamnya.
-
-Kamu kemungkinan melanjutkan pekerjaan agent lain. Jangan mulai dari nol, dan
-jangan ulangi pendekatan yang sudah tercatat gagal di journal. Kalau dokumen dan
-kode bertentangan, laporkan ke saya dulu sebelum mengubah apa pun.
-
-Sebelum mulai, ringkas dalam 3 kalimat: kita di mana, apa yang menggantung, dan
-apa langkah berikutnya.
-
-Sesi ini bisa terputus sewaktu-waktu karena kuota. Update STATE.md di tiap
-checkpoint, jangan tunggu akhir sesi.
-```
-
-Bagian "ringkas 3 kalimat" bukan basa-basi - itu bukti dokumennya benar-benar dibaca,
-bukan sekadar diklaim terbaca. **Kalau ringkasannya meleset, hentikan dan suruh baca
-ulang sebelum ada kode yang tersentuh.**
-
-## 2. Checkpoint (di tengah sesi)
-
-Saat satu langkah selesai, atau saat Anda merasa kuota mulai menipis:
+The single opening prompt, used for all scenarios—whether starting a fresh session or
+continuing work from another agent. The agent determines which scenario applies from `STATE.md`.
 
 ```
-Checkpoint: update AGENT/STATE.md sekarang sesuai kondisi terkini.
+Read AGENT/README.md, AGENT/STATE.md, and the latest 1-2 entries in AGENT/journal/
+before doing anything, then follow the instructions within.
+
+You are likely continuing work from another agent. Do not start from scratch, and
+do not repeat approaches already documented as failed in the journal. If documents
+and code conflict, report it to me first before modifying anything.
+
+Before starting, summarize in 3 sentences: where we are, what is pending/incomplete,
+and what the next steps are.
+
+This session may be cut short at any time due to quota limits. Update STATE.md at every
+checkpoint; do not wait until the end of the session.
 ```
 
-Ini yang paling sering Anda pakai. Murah, dan menyelamatkan sesi yang mati mendadak.
+The "3-sentence summary" requirement is not a pleasantry—it is proof that the documents
+were genuinely read, rather than just claimed to be read. **If the summary is off, stop the
+agent and make it re-read before touching any code.**
 
-## 3. Tutup sesi
+## 2. Checkpoint (Mid-Session)
 
-```
-Tutup sesi sesuai protokol di AGENT/README.md: update STATE.md, tulis entri
-journal baru, tambah ADR kalau ada keputusan penting, lalu commit perubahan konteks
-bila kebijakan proyek dan otorisasi mengizinkan.
-```
-
-## 4. Audit berkala (sesekali, mis. tiap beberapa sesi)
+When a step is completed, or when you feel quota/context is running low:
 
 ```
-Audit folder AGENT: bandingkan isi dokumen dengan kode, status/riwayat Git,
-konfigurasi, dan hasil verifikasi yang tersedia. Laporkan apa yang sudah basi, apa
-yang hilang, dan apa yang berlebihan. Jangan perbaiki dulu - tunggu persetujuan saya.
+Checkpoint: update AGENT/STATE.md now to reflect the current state.
 ```
 
-Ini penahan pembusukan dokumen. Tanpa audit, `AGENT/` perlahan berisi hal yang
-tidak lagi benar, dan itu lebih berbahaya daripada tidak ada dokumen sama sekali.
+This is the one you will use most often. It is cheap and saves sessions from sudden termination.
+
+## 3. Ending a Session
+
+```
+Close the session following the protocol in AGENT/README.md: update STATE.md, write a new
+journal entry, add an ADR if any significant decisions were made, and commit context changes
+if project policy and authorization permit.
+```
+
+## 4. Periodic Audit (Occasional, e.g., every few sessions)
+
+```
+Audit the AGENT folder: compare document contents against code, Git status/history,
+configuration, and available verification results. Report what is outdated, what is missing,
+and what is redundant. Do not apply fixes yet—wait for my approval.
+```
+
+This prevents document rot. Without audits, `AGENT/` will gradually accumulate stale
+information, which is more dangerous than having no documentation at all.
