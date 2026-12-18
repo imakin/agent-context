@@ -19,13 +19,33 @@ working directory is the workspace root containing the `agent-context` folder.
 
 ## Instructions for Humans
 
-Copy the entire `agent-context` folder to your workspace root. Recommended layout example:
+Install this folder at your workspace root. Recommended layout example:
 
 ```
 workspace/
 ├── agent-context
 └── project-repo/
 ```
+
+From the workspace root, run (Linux/macOS):
+
+```
+curl -fsSL https://raw.githubusercontent.com/imakin/agent-context/main/install.sh | bash
+```
+
+or on Windows (PowerShell):
+
+```
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/imakin/agent-context/main/install.ps1)))
+```
+
+For the Indonesian version, end the command with `bash -s -- --lang id` or `-Lang id`. The
+script clones this repository into `agent-context/` and renames its remote to
+`original-repo`. Adjust the result by hand if your layout differs, e.g. remove
+`agent-context/.git` when the folder should be tracked by a code repository instead.
+Afterwards it offers to install itself as the command `agent-context-install.sh` (or
+`agent-context-install.ps1`) in `~/.local/bin`, so the next workspace needs only that
+command.
 
 Then read `PROMPTS.md` and direct the agent to read this file. In the first session, the
 agent will ask you to confirm the agent rules (see *Agent Rules*).
@@ -40,10 +60,10 @@ repository within the workspace. Choose your layout when starting, then document
 relevant repository locations in `STATE.md`.
 
 If `agent-context` is intended as a standalone repository, the **human** must initialize the
-repository and configure its remotes during bootstrap. Agents must not run `git init`
-or modify remote configurations; if the repository does not exist yet, the agent must
-ask the user to set it up. Do not assume this folder is already a repository just
-because it exists; agents can verify its status with
+repository (the install script's default clone does this) and configure its remotes during
+bootstrap. Agents must not run `git init` or modify remote configurations; if the repository
+does not exist yet, the agent must ask the user to set it up. Do not assume this folder is
+already a repository just because it exists; agents can verify its status with
 `git -C agent-context rev-parse --is-inside-work-tree`.
 
 ## Agent Rules
