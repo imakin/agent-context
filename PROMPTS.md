@@ -1,7 +1,7 @@
 # Prompt Siap-Tempel
 
 > File ini untuk **manusia**, bukan untuk agent. Isinya kalimat yang tinggal disalin
-> agar agent membaca dan memelihara folder `AGENT/` dengan benar.
+> agar agent membaca dan memelihara folder `agent-context/` dengan benar.
 
 ## Kenapa masih perlu prompt?
 
@@ -20,12 +20,12 @@ Satu-satunya prompt pembuka, dipakai untuk semua kondisi - sesi baru maupun
 melanjutkan agent lain. Agent menentukan sendiri yang mana dari `STATE.md`.
 
 ```
-Baca AGENT/README.md, AGENT/STATE.md, dan 1-2 entri terbaru di AGENT/journal/
-sebelum melakukan apa pun, lalu ikuti aturan di dalamnya.
+Baca agent-context/README.md dan agent-context/STATE.md sebelum melakukan apa pun,
+lalu ikuti aturan di dalamnya.
 
 Kamu kemungkinan melanjutkan pekerjaan agent lain. Jangan mulai dari nol, dan
-jangan ulangi pendekatan yang sudah tercatat gagal di journal. Kalau dokumen dan
-kode bertentangan, laporkan ke saya dulu sebelum mengubah apa pun.
+jangan ulangi pendekatan yang sudah tercatat gagal di agent-context/. Kalau dokumen
+dan kode bertentangan, laporkan ke saya dulu sebelum mengubah apa pun.
 
 Sebelum mulai, ringkas dalam 3 kalimat: kita di mana, apa yang menggantung, dan
 apa langkah berikutnya.
@@ -43,7 +43,7 @@ ulang sebelum ada kode yang tersentuh.**
 Saat satu langkah selesai, atau saat Anda merasa kuota mulai menipis:
 
 ```
-Checkpoint: update AGENT/STATE.md sekarang sesuai kondisi terkini.
+Checkpoint: update agent-context/STATE.md sekarang sesuai kondisi terkini. Jaga tetap ringkas.
 ```
 
 Ini yang paling sering Anda pakai. Murah, dan menyelamatkan sesi yang mati mendadak.
@@ -51,7 +51,7 @@ Ini yang paling sering Anda pakai. Murah, dan menyelamatkan sesi yang mati menda
 ## 3. Tutup sesi
 
 ```
-Tutup sesi sesuai protokol di AGENT/README.md: update STATE.md, tulis entri
+Tutup sesi sesuai protokol di agent-context/README.md: update STATE.md, tulis entri
 journal baru, tambah ADR kalau ada keputusan penting, lalu commit perubahan konteks
 bila kebijakan proyek dan otorisasi mengizinkan.
 ```
@@ -59,10 +59,26 @@ bila kebijakan proyek dan otorisasi mengizinkan.
 ## 4. Audit berkala (sesekali, mis. tiap beberapa sesi)
 
 ```
-Audit folder AGENT: bandingkan isi dokumen dengan kode, status/riwayat Git,
+Audit folder agent-context: bandingkan isi dokumen dengan kode, status/riwayat Git,
 konfigurasi, dan hasil verifikasi yang tersedia. Laporkan apa yang sudah basi, apa
-yang hilang, dan apa yang berlebihan. Jangan perbaiki dulu - tunggu persetujuan saya.
+yang hilang, apa yang berlebihan, dan apakah STATE.md masih berupa potret ringkas
+tanpa sisa konten usang. Jangan perbaiki dulu - tunggu persetujuan saya.
 ```
 
-Ini penahan pembusukan dokumen. Tanpa audit, `AGENT/` perlahan berisi hal yang
+Ini penahan pembusukan dokumen. Tanpa audit, `agent-context/` perlahan berisi hal yang
 tidak lagi benar, dan itu lebih berbahaya daripada tidak ada dokumen sama sekali.
+
+## 5. Mulai sesi koordinator
+
+Pakai ini sebagai pengganti no. 1 bila satu agent harus mengoordinasikan sub-agent,
+bukan mengimplementasikan sendiri:
+
+```
+Baca agent-context/README.md, agent-context/STATE.md, dan agent-context/COORDINATION.md
+sebelum melakukan apa pun. Di sesi ini kamu adalah koordinator: delegasikan implementasi
+dan verifikasi ke sub-agent sesuai COORDINATION.md, periksa sendiri bukti dari mereka,
+dan update STATE.md di tiap checkpoint.
+
+Sebelum mulai, ringkas dalam 3 kalimat: kita di mana, apa yang menggantung, dan
+apa langkah berikutnya.
+```
