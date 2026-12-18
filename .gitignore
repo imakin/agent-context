@@ -1,0 +1,3 @@
+# Transient coordinator/sub-agent files; see COORDINATION.md
+/coord/*
+!/coord/.gitkeep
