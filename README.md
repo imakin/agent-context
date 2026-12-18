@@ -60,7 +60,7 @@ repository within the workspace. Choose your layout when starting, then document
 relevant repository locations in `STATE.md`.
 
 If `agent-context` is intended as a standalone repository, the **human** must initialize the
-repository (the install script's default clone does this) and configure its remotes during
+repository (the install script's clone does this) and configure its remotes during
 bootstrap. Agents must not run `git init` or modify remote configurations; if the repository
 does not exist yet, the agent must ask the user to set it up. Do not assume this folder is
 already a repository just because it exists; agents can verify its status with
